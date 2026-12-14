@@ -18,12 +18,12 @@ requireField(pkg.bugs?.url === 'https://github.com/rogerchappel/agent-action-sim
 requireField(pkg.homepage === 'https://github.com/rogerchappel/agent-action-simulator#readme', 'homepage must point at the README');
 requireField(pkg.bin?.['agent-action-simulator'] === './src/cli.js', 'CLI bin must point at ./src/cli.js');
 requireField(Array.isArray(pkg.files), 'package files allowlist is required');
-requireField(/node-version:\s*\[20, 24\]/.test(ciWorkflow), 'CI must test Node 20 and the current Node 24 LTS release');
+requireField(/node-version:\s*\[20, 22, 24\]/.test(ciWorkflow), 'CI must test the Node 20 minimum and maintained Node 22 and 24 LTS releases');
 requireField(/node-version:\s*\$\{\{ matrix\.node-version \}\}/.test(ciWorkflow), 'CI setup-node must use the runtime matrix');
 requireField(/run:\s*npm ci/.test(ciWorkflow), 'CI must install dependencies from the committed lockfile');
 requireField(/run:\s*npm run release:check/.test(ciWorkflow), 'CI matrix jobs must run the complete release check');
 requireField(readme.includes('not published to the npm registry yet'), 'README must distinguish source usage from future registry installation');
-requireField(readme.includes('Node 20 and Node 24') && readme.includes('CI matrix'), 'README must document the verified runtime matrix');
+requireField(readme.includes('Node 20, Node 22, and Node 24') && readme.includes('CI matrix'), 'README must document the verified runtime matrix');
 
 for (const file of [
   'README.md',
