@@ -393,3 +393,19 @@ test('cli reports invalid action identity strings as malformed', () => {
     rmSync(directory, { recursive: true, force: true });
   }
 });
+
+test('blocks an action whose type and target have no policy entry', () => {
+  const result = simulatePlan({
+    actions: [{ id: 'unknown-policy-1', type: 'calendar.delete', target: 'google-calendar', fields: { eventId: 'event-1' } }]
+  }, {
+    rules: [
+      { type: 'crm.note.create', target: 'hubspot', outcome: 'allowed' },
+      { type: 'message.send', target: '*', outcome: 'needs_approval', approval: 'send-review' }
+    ]
+  });
+
+  assert.deepEqual(result.summary, { allowed: 0, needs_approval: 0, blocked: 1, malformed: 0 });
+  assert.equal(result.results[0].outcome, 'blocked');
+  assert.equal(result.results[0].reason, 'No matching policy rule');
+  assert.equal('approval' in result.results[0], false);
+});
