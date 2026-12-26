@@ -3,7 +3,7 @@
 ## Inputs
 
 - Action-plan JSON with an `actions` array.
-- Approval-policy JSON with `rules` and optional `default`.
+- Approval-policy JSON with a required `rules` array. A top-level `default` property is not supported.
 
 ## Flow
 
