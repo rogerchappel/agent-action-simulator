@@ -15,7 +15,23 @@ const policy = {
   ]
 };
 
-test('rejects duplicate action identities before classification', () => {
+test('classifyAction treats one action independently, including an ID repeated elsewhere', () => {
+  const action = { id: 'same', type: 'crm.note.create', target: 'hubspot', fields: { body: 'ok' } };
+
+  assert.deepEqual(classifyAction(action, policy), {
+    index: 0,
+    id: 'same',
+    type: 'crm.note.create',
+    target: 'hubspot',
+    outcome: 'allowed',
+    reason: 'Allowed by policy',
+    approval: null,
+    fields: ['body']
+  });
+  assert.equal(classifyAction({ ...action, id: 'same' }, policy, 1).index, 1);
+});
+
+test('rejects duplicate action identities in a plan before classification', () => {
   assert.throws(() => simulatePlan({
     actions: [
       { id: 'same', type: 'crm.note.create', target: 'hubspot' },
